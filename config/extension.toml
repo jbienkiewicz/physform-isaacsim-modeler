@@ -1,0 +1,98 @@
+# PhysForm Building Modeler - Extension Configuration
+# NVIDIA Omniverse / Isaac Sim Extension
+
+[package]
+# Extension metadata
+title = "PhysForm Building Modeler"
+version = "1.0.0"
+description = "Interactive physics-labeled building modeler for NVIDIA Isaac Sim. Create building models with RF propagation, thermal, and acoustic material properties for robotics simulation."
+category = "Simulation"
+keywords = ["building", "physics", "RF", "thermal", "acoustic", "robotics", "simulation", "modeler", "architecture"]
+
+# Extension identification
+name = "physform.building.modeler"
+authors = ["PhysForm Team"]
+repository = ""
+changelog = "docs/CHANGELOG.md"
+readme = "docs/README.md"
+icon = "data/icons/extension_icon.png"
+preview_image = "data/images/preview.png"
+
+# Compatibility
+support_level = "Example"
+feature_flag = ""
+
+[package.target]
+# Target Kit version
+kit = ["105.*", "106.*"]
+python = ["cp310", "cp311"]
+
+[dependencies]
+# Required Omniverse dependencies
+"omni.ui" = {}
+"omni.kit.commands" = {}
+"omni.kit.viewport.utility" = {}
+"omni.usd" = {}
+
+# Optional Isaac Sim dependencies (soft dependencies)
+# "isaacsim.gui.components" = {optional = true}
+# "isaacsim.core.api" = {optional = true}
+
+[dependencies.optional]
+"isaacsim.gui.components" = {}
+"isaacsim.core.api" = {}
+"omni.physx" = {}
+
+[[python.module]]
+name = "physform_modeler"
+path = "."
+
+[settings]
+# Default extension settings
+persistent = true
+
+[settings.exts."physform.building.modeler"]
+# Snap settings
+snap_enabled = true
+snap_size = 0.1
+grid_enabled = true
+grid_size = 1.0
+
+# UI settings
+window_width = 380
+window_height = 800
+window_docked = false
+
+# Default building settings
+default_wall_height = 2.8
+default_wall_thickness = 0.2
+default_floor_height = 3.0
+
+# Physics settings
+enable_rf_visualization = true
+enable_thermal_visualization = false
+enable_acoustic_visualization = false
+
+# Export settings
+export_format = "usd"
+export_physics_data = true
+export_material_data = true
+
+[[test]]
+# Test configuration
+dependencies = [
+    "omni.kit.test",
+    "omni.kit.ui_test",
+]
+args = [
+    "--/app/window/width=1280",
+    "--/app/window/height=720",
+]
+
+[documentation]
+pages = [
+    "docs/overview.md",
+    "docs/getting-started.md",
+    "docs/user-guide.md",
+    "docs/api-reference.md",
+]
